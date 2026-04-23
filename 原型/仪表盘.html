@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0a0a0c;
+            color: #e4e1e7;
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: #2d2d34;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#a48c7a",
+                        "primary-fixed": "#ffdcc3",
+                        "on-secondary-container": "#babcbd",
+                        "surface-container": "#1f1f23",
+                        "surface-container-high": "#2a2a2e",
+                        "secondary-container": "#494c4d",
+                        "on-primary-fixed": "#2f1500",
+                        "error": "#ffb4ab",
+                        "secondary": "#c5c7c8",
+                        "on-error": "#690005",
+                        "tertiary": "#85cfff",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "tertiary-container": "#00b5fc",
+                        "surface-tint": "#ffb77d",
+                        "surface-bright": "#39393d",
+                        "inverse-primary": "#904d00",
+                        "outline-variant": "#564334",
+                        "inverse-surface": "#e4e1e7",
+                        "on-primary-container": "#623200",
+                        "on-surface-variant": "#ddc1ae",
+                        "primary": "#ffb77d",
+                        "on-tertiary": "#00344c",
+                        "background": "#131317",
+                        "tertiary-fixed": "#c7e7ff",
+                        "surface-container-low": "#1b1b1f",
+                        "on-surface": "#e4e1e7",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "surface-dim": "#131317",
+                        "secondary-fixed": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#454748",
+                        "surface-variant": "#353439",
+                        "tertiary-fixed-dim": "#85cfff",
+                        "primary-fixed-dim": "#ffb77d",
+                        "on-tertiary-container": "#004360",
+                        "on-background": "#e4e1e7",
+                        "primary-container": "#ff8c00",
+                        "error-container": "#93000a",
+                        "on-secondary": "#2e3132",
+                        "on-secondary-fixed": "#191c1d",
+                        "surface-container-highest": "#353439",
+                        "surface": "#131317",
+                        "on-primary": "#4d2600",
+                        "inverse-on-surface": "#303034",
+                        "on-tertiary-fixed": "#001e2e",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#004c6c",
+                        "surface-container-lowest": "#0e0e12"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "unit": "4px",
+                        "sidebar-width": "240px",
+                        "md": "16px",
+                        "gutter": "12px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Space Grotesk"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "code": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "code": ["13px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface-dim selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="fixed left-0 top-0 h-screen w-60 border-r border-[#2d2d34] bg-[#111114] flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<div class="text-orange-500 font-bold uppercase tracking-widest text-xs mb-1">存储管理</div>
+<div class="text-[10px] text-zinc-500 font-code tracking-tighter">Local Instance</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active: 仪表盘 -->
+<a class="flex items-center gap-3 bg-[#1a1a1e] text-orange-500 border-l-2 border-orange-500 px-4 py-3 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-sans text-[13px] font-medium">仪表盘</span>
+</a>
+<a class="flex items-center gap-3 text-zinc-500 px-4 py-3 hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-sans text-[13px] font-medium">存储桶</span>
+</a>
+<a class="flex items-center gap-3 text-zinc-500 px-4 py-3 hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-sans text-[13px] font-medium">浏览器</span>
+</a>
+<a class="flex items-center gap-3 text-zinc-500 px-4 py-3 hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all" href="#">
+<span class="material-symbols-outlined">swap_vert</span>
+<span class="font-sans text-[13px] font-medium">传输列表</span>
+</a>
+<!-- Sub-section: 挂载点 (New Content) -->
+<div class="pt-6 px-4">
+<div class="text-[10px] text-zinc-600 font-bold uppercase tracking-widest mb-3">挂载点</div>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-zinc-500 hover:text-zinc-300 cursor-pointer px-2 py-1">
+<span class="material-symbols-outlined text-sm">hard_drive</span>
+<span class="font-sans text-[12px]">/mnt/data_01</span>
+</div>
+<div class="flex items-center gap-2 text-zinc-500 hover:text-zinc-300 cursor-pointer px-2 py-1">
+<span class="material-symbols-outlined text-sm">cloud</span>
+<span class="font-sans text-[12px]">s3-backup-prod</span>
+</div>
+</div>
+</div>
+</nav>
+<div class="mt-auto px-4">
+<a class="flex items-center gap-3 text-zinc-500 px-4 py-3 hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-sans text-[13px] font-medium">设置</span>
+</a>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="ml-60 min-h-screen flex flex-col">
+<!-- TopAppBar (Authority Source: JSON) -->
+<header class="flex justify-between items-center px-6 h-14 w-full border-b border-[#2d2d34] bg-[#0a0a0c] sticky top-0 z-40">
+<div class="text-lg font-black text-orange-500 tracking-tighter">OS Manager</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-zinc-500">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-[#0a0a0c] border border-[#2d2d34] rounded-sm py-1.5 pl-9 pr-4 text-xs font-code focus:border-orange-500 focus:ring-0 w-64 transition-colors" placeholder="搜索资源..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-400 hover:text-orange-500 cursor-pointer transition-colors">notifications</span>
+<span class="material-symbols-outlined text-orange-500">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-lg space-y-lg overflow-y-auto">
+<!-- Statistics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Stat Card: Total Storage -->
+<div class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col gap-sm hover:border-[#44444c] transition-all">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-zinc-500">存储总量</span>
+<span class="material-symbols-outlined text-orange-500 text-lg">database</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-h1 text-h1 text-on-surface">12.4</span>
+<span class="font-label-caps text-zinc-500 uppercase">TB</span>
+</div>
+<div class="mt-4">
+<div class="w-full h-1 bg-[#1a1a1e]">
+<div class="bg-orange-500 h-full w-[65%]"></div>
+</div>
+<div class="flex justify-between mt-1 text-[10px] font-code text-zinc-600">
+<span>已用 65%</span>
+<span>剩余 4.3 TB</span>
+</div>
+</div>
+</div>
+<!-- Stat Card: Buckets -->
+<div class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col gap-sm hover:border-[#44444c] transition-all">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-zinc-500">存储桶数量</span>
+<span class="material-symbols-outlined text-orange-500 text-lg">folder_shared</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-h1 text-h1 text-on-surface">42</span>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<span class="bg-green-500/10 text-green-500 text-[9px] font-bold px-1.5 py-0.5 rounded-sm">ACTIVE</span>
+<span class="text-[10px] text-zinc-600 font-code">2个新增(过去24h)</span>
+</div>
+</div>
+<!-- Stat Card: Active Transfers -->
+<div class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col gap-sm hover:border-[#44444c] transition-all">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-zinc-500">活动传输</span>
+<span class="material-symbols-outlined text-orange-500 text-lg">sync_alt</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-h1 text-h1 text-on-surface">8</span>
+<span class="text-xs text-zinc-500">任务</span>
+</div>
+<div class="mt-4 flex items-center gap-3">
+<span class="text-[10px] text-zinc-500 font-code">当前速率:</span>
+<span class="text-[11px] font-bold text-orange-400">450 MB/s</span>
+</div>
+</div>
+<!-- Stat Card: System Health -->
+<div class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col gap-sm hover:border-[#44444c] transition-all">
+<div class="flex justify-between items-start">
+<span class="font-label-caps text-label-caps text-zinc-500">系统健康状况</span>
+<span class="material-symbols-outlined text-green-500 text-lg">check_circle</span>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+<span class="font-h1 text-h1 text-on-surface">良好</span>
+</div>
+<div class="mt-4 flex items-center gap-4">
+<div class="flex flex-col">
+<span class="text-[9px] text-zinc-600 font-bold uppercase">CPU</span>
+<span class="text-[11px] text-zinc-300">12%</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] text-zinc-600 font-bold uppercase">RAM</span>
+<span class="text-[11px] text-zinc-300">4.2G</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[9px] text-zinc-600 font-bold uppercase">UPTIME</span>
+<span class="text-[11px] text-zinc-300">14d</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Global Growth Chart Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Main Chart -->
+<div class="lg:col-span-2 bg-[#111114] border border-[#2d2d34] p-lg">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="font-h2 text-h2 text-on-surface">全球存储增长趋势</h2>
+<p class="text-body-sm text-zinc-500">过去 30 天的数据同步与存储增长曲线</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-[11px] font-bold bg-[#1a1a1e] text-orange-500 border border-[#2d2d34]">30天</button>
+<button class="px-3 py-1 text-[11px] font-bold text-zinc-500 hover:text-zinc-300 transition-colors">90天</button>
+</div>
+</div>
+<div class="relative h-[240px] w-full flex items-end justify-between gap-1 px-2">
+<!-- Simulated Sparkline/Bar Chart -->
+<div class="flex-1 bg-orange-500/10 h-[20%] hover:bg-orange-500/30 transition-all border-t border-orange-500/20"></div>
+<div class="flex-1 bg-orange-500/10 h-[25%] hover:bg-orange-500/30 transition-all border-t border-orange-500/20"></div>
+<div class="flex-1 bg-orange-500/10 h-[22%] hover:bg-orange-500/30 transition-all border-t border-orange-500/20"></div>
+<div class="flex-1 bg-orange-500/10 h-[30%] hover:bg-orange-500/30 transition-all border-t border-orange-500/20"></div>
+<div class="flex-1 bg-orange-500/10 h-[35%] hover:bg-orange-500/30 transition-all border-t border-orange-500/20"></div>
+<div class="flex-1 bg-orange-500/10 h-[32%] hover:bg-orange-500/30 transition-all border-t border-orange-500/20"></div>
+<div class="flex-1 bg-orange-500/10 h-[45%] hover:bg-orange-500/30 transition-all border-t border-orange-500/20"></div>
+<div class="flex-1 bg-orange-500/20 h-[50%] hover:bg-orange-500/40 transition-all border-t border-orange-500/40"></div>
+<div class="flex-1 bg-orange-500/20 h-[55%] hover:bg-orange-500/40 transition-all border-t border-orange-500/40"></div>
+<div class="flex-1 bg-orange-500/20 h-[52%] hover:bg-orange-500/40 transition-all border-t border-orange-500/40"></div>
+<div class="flex-1 bg-orange-500/30 h-[65%] hover:bg-orange-500/50 transition-all border-t border-orange-500/60"></div>
+<div class="flex-1 bg-orange-500/30 h-[75%] hover:bg-orange-500/50 transition-all border-t border-orange-500/60"></div>
+<div class="flex-1 bg-orange-500/40 h-[85%] hover:bg-orange-500/60 transition-all border-t border-orange-500/80"></div>
+<div class="flex-1 bg-orange-500 h-[100%] hover:opacity-80 transition-all"></div>
+</div>
+<div class="flex justify-between mt-4 font-code text-[10px] text-zinc-600">
+<span>10月01日</span>
+<span>10月15日</span>
+<span>今日</span>
+</div>
+</div>
+<!-- Transfers Snapshot -->
+<div class="bg-[#111114] border border-[#2d2d34] flex flex-col">
+<div class="p-md border-b border-[#2d2d34]">
+<h3 class="font-h2 text-[14px] text-on-surface">活跃传输监控</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-4">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[11px]">
+<span class="text-zinc-300 font-medium truncate">dataset_v2.zip</span>
+<span class="text-orange-400 font-code">75%</span>
+</div>
+<div class="w-full h-1 bg-[#1a1a1e]">
+<div class="bg-orange-500 h-full w-[75%]"></div>
+</div>
+<div class="flex justify-between text-[9px] text-zinc-600 font-code">
+<span>2.4 GB / 3.2 GB</span>
+<span>12 MB/s</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between text-[11px]">
+<span class="text-zinc-300 font-medium truncate">backup_db_prod.sql</span>
+<span class="text-orange-400 font-code">32%</span>
+</div>
+<div class="w-full h-1 bg-[#1a1a1e]">
+<div class="bg-orange-500 h-full w-[32%]"></div>
+</div>
+<div class="flex justify-between text-[9px] text-zinc-600 font-code">
+<span>512 MB / 1.6 GB</span>
+<span>45 MB/s</span>
+</div>
+</div>
+<div class="flex flex-col gap-1 opacity-60">
+<div class="flex justify-between text-[11px]">
+<span class="text-zinc-300 font-medium truncate">media_export_4k.mp4</span>
+<span class="text-zinc-500 font-code">等待中</span>
+</div>
+<div class="w-full h-1 bg-[#1a1a1e]">
+<div class="bg-zinc-700 h-full w-0"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Terminal/Console Output -->
+<section class="bg-[#050506] border border-[#2d2d34] overflow-hidden flex flex-col">
+<div class="px-md py-sm bg-[#111114] border-b border-[#2d2d34] flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-zinc-500 text-sm">terminal</span>
+<span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">系统日志</span>
+</div>
+<div class="flex gap-3">
+<span class="text-[9px] font-code text-zinc-600 hover:text-zinc-400 cursor-pointer">清除</span>
+<span class="text-[9px] font-code text-zinc-600 hover:text-zinc-400 cursor-pointer">导出</span>
+</div>
+</div>
+<div class="p-md h-48 overflow-y-auto font-code text-code text-[#f8f9fa] bg-[#050506] leading-relaxed">
+<div class="flex gap-4">
+<span class="text-zinc-600">[2023-10-24 14:22:01]</span>
+<span class="text-green-500">INFO</span>
+<span>挂载点 /mnt/data_01 连接成功。响应延迟: 12ms</span>
+</div>
+<div class="flex gap-4">
+<span class="text-zinc-600">[2023-10-24 14:22:05]</span>
+<span class="text-orange-500">WARN</span>
+<span>S3 桶 'archival-storage' 的访问密钥将于 3 天后过期。</span>
+</div>
+<div class="flex gap-4">
+<span class="text-zinc-600">[2023-10-24 14:23:12]</span>
+<span class="text-blue-400">LOG</span>
+<span>启动数据分片校验任务 (任务 ID: #SH-4092)</span>
+</div>
+<div class="flex gap-4">
+<span class="text-zinc-600">[2023-10-24 14:25:55]</span>
+<span class="text-green-500">INFO</span>
+<span>传输完成: dataset_v2.zip (3.2 GB)</span>
+</div>
+<div class="flex gap-4">
+<span class="text-zinc-600">[2023-10-24 14:26:01]</span>
+<span class="text-[#85cfff]">DEBUG</span>
+<span>扫描本地缓存目录，回收 1.2 GB 空间。</span>
+</div>
+<div class="flex gap-4 animate-pulse">
+<span class="text-zinc-600">[2023-10-24 14:28:10]</span>
+<span class="text-orange-400">RUNNING</span>
+<span>正在同步全局路由表信息...</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Background Decoration -->
+<div class="fixed inset-0 pointer-events-none z-0 opacity-[0.03]">
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-orange-500 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2"></div>
+</div>
+</body></html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#a48c7a",
+                        "primary-fixed": "#ffdcc3",
+                        "on-secondary-container": "#babcbd",
+                        "surface-container": "#1f1f23",
+                        "surface-container-high": "#2a2a2e",
+                        "secondary-container": "#494c4d",
+                        "on-primary-fixed": "#2f1500",
+                        "error": "#ffb4ab",
+                        "secondary": "#c5c7c8",
+                        "on-error": "#690005",
+                        "tertiary": "#85cfff",
+                        "secondary-fixed-dim": "#c5c7c8",
+                        "tertiary-container": "#00b5fc",
+                        "surface-tint": "#ffb77d",
+                        "surface-bright": "#39393d",
+                        "inverse-primary": "#904d00",
+                        "outline-variant": "#564334",
+                        "inverse-surface": "#e4e1e7",
+                        "on-primary-container": "#623200",
+                        "on-surface-variant": "#ddc1ae",
+                        "primary": "#ffb77d",
+                        "on-tertiary": "#00344c",
+                        "background": "#131317",
+                        "tertiary-fixed": "#c7e7ff",
+                        "surface-container-low": "#1b1b1f",
+                        "on-surface": "#e4e1e7",
+                        "on-primary-fixed-variant": "#6e3900",
+                        "surface-dim": "#131317",
+                        "secondary-fixed": "#e1e3e4",
+                        "on-secondary-fixed-variant": "#454748",
+                        "surface-variant": "#353439",
+                        "tertiary-fixed-dim": "#85cfff",
+                        "primary-fixed-dim": "#ffb77d",
+                        "on-tertiary-container": "#004360",
+                        "on-background": "#e4e1e7",
+                        "primary-container": "#ff8c00",
+                        "error-container": "#93000a",
+                        "on-secondary": "#2e3132",
+                        "on-secondary-fixed": "#191c1d",
+                        "surface-container-highest": "#353439",
+                        "surface": "#131317",
+                        "on-primary": "#4d2600",
+                        "inverse-on-surface": "#303034",
+                        "on-tertiary-fixed": "#001e2e",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#004c6c",
+                        "surface-container-lowest": "#0e0e12"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "sm": "8px",
+                        "unit": "4px",
+                        "sidebar-width": "240px",
+                        "md": "16px",
+                        "gutter": "12px",
+                        "xs": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Space Grotesk"],
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "code": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "code": ["13px", {"lineHeight": "20px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: #0a0a0c; }
+        ::-webkit-scrollbar-thumb { background: #2d2d34; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-60 border-r border-[#2d2d34] bg-[#111114] flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<div class="text-orange-500 font-bold uppercase tracking-widest text-xs mb-1">存储管理</div>
+<div class="text-zinc-500 text-[10px] uppercase tracking-tighter font-medium">Local Instance</div>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-3 text-zinc-500 px-4 py-3 font-sans text-[13px] font-medium hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all active:scale-[0.98] duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                仪表盘
+            </a>
+<a class="flex items-center gap-3 bg-[#1a1a1e] text-orange-500 border-l-2 border-orange-500 px-4 py-3 font-sans text-[13px] font-medium transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+                存储桶
+            </a>
+<a class="flex items-center gap-3 text-zinc-500 px-4 py-3 font-sans text-[13px] font-medium hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all active:scale-[0.98] duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+                浏览器
+            </a>
+<a class="flex items-center gap-3 text-zinc-500 px-4 py-3 font-sans text-[13px] font-medium hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all active:scale-[0.98] duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="swap_vert">swap_vert</span>
+                传输列表
+            </a>
+</nav>
+<div class="mt-auto px-4">
+<a class="flex items-center gap-3 text-zinc-500 px-4 py-3 font-sans text-[13px] font-medium hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all active:scale-[0.98] duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                设置
+            </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="ml-60 flex flex-col h-screen">
+<!-- TopAppBar -->
+<header class="bg-[#0a0a0c] text-orange-500 font-sans text-sm tracking-tight border-b border-[#2d2d34] flex justify-between items-center px-6 h-14 w-full">
+<div class="flex items-center gap-4">
+<span class="text-lg font-black text-orange-500 tracking-tighter">OS Manager</span>
+<span class="text-zinc-600">/</span>
+<span class="text-zinc-300 font-medium">存储桶浏览器</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-zinc-500 group-focus-within:text-orange-500">
+<span class="material-symbols-outlined text-[18px]" data-icon="search">search</span>
+</span>
+<input class="bg-[#0a0a0c] border border-[#2d2d34] pl-10 pr-4 py-1.5 rounded-lg text-sm font-code text-zinc-200 focus:outline-none focus:border-orange-500 w-64 transition-all placeholder:text-zinc-600" placeholder="搜索资源..." type="text"/>
+</div>
+<div class="flex items-center gap-3 text-zinc-400">
+<span class="material-symbols-outlined cursor-pointer hover:text-orange-400 transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-orange-400 transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow overflow-y-auto p-lg bg-background flex flex-col gap-lg">
+<!-- Statistics Cards - Bento Layout -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="text-zinc-500 text-label-caps font-label-caps">总存储量</span>
+<span class="material-symbols-outlined text-orange-500 text-[20px]" data-icon="storage">storage</span>
+</div>
+<div>
+<div class="text-h1 font-h1 text-on-surface">12.4 <span class="text-zinc-500 text-body-sm font-normal">PB</span></div>
+<div class="text-[10px] text-green-500 font-bold mt-1 tracking-wider uppercase">较上月 +4.2%</div>
+</div>
+</div>
+<div class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="text-zinc-500 text-label-caps font-label-caps">活跃桶数</span>
+<span class="material-symbols-outlined text-orange-500 text-[20px]" data-icon="cloud_done">cloud_done</span>
+</div>
+<div>
+<div class="text-h1 font-h1 text-on-surface">142 <span class="text-zinc-500 text-body-sm font-normal">UNIT</span></div>
+<div class="text-[10px] text-zinc-500 font-bold mt-1 tracking-wider uppercase">3 个处于待命状态</div>
+</div>
+</div>
+<div class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="text-zinc-500 text-label-caps font-label-caps">平均延迟</span>
+<span class="material-symbols-outlined text-orange-500 text-[20px]" data-icon="speed">speed</span>
+</div>
+<div>
+<div class="text-h1 font-h1 text-on-surface">24 <span class="text-zinc-500 text-body-sm font-normal">ms</span></div>
+<div class="flex gap-2 mt-2">
+<div class="h-1 flex-grow bg-[#1a1a1e]"><div class="h-full bg-orange-500" style="width: 20%;"></div></div>
+</div>
+</div>
+</div>
+<div class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<span class="text-zinc-500 text-label-caps font-label-caps">流出成本</span>
+<span class="material-symbols-outlined text-orange-500 text-[20px]" data-icon="payments">payments</span>
+</div>
+<div>
+<div class="text-h1 font-h1 text-on-surface">$1,240 <span class="text-zinc-500 text-body-sm font-normal">USD</span></div>
+<div class="text-[10px] text-orange-500/60 font-bold mt-1 tracking-wider uppercase">预算内 - $340</div>
+</div>
+</div>
+</section>
+<!-- Bucket Table Section -->
+<section class="bg-[#111114] border border-[#2d2d34] flex flex-col overflow-hidden">
+<div class="p-md border-b border-[#2d2d34] flex justify-between items-center bg-[#131317]">
+<h2 class="text-h2 font-h2 text-zinc-200">存储桶实例</h2>
+<div class="flex gap-2">
+<button class="bg-[#ff8c00] text-[#0a0a0c] px-4 py-1.5 text-label-caps font-bold transition-opacity active:opacity-80 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="add">add</span>
+                            新建存储桶
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#0a0a0c]">
+<tr>
+<th class="px-md py-3 text-label-caps font-label-caps text-zinc-500 border-b border-[#2d2d34]">名称</th>
+<th class="px-md py-3 text-label-caps font-label-caps text-zinc-500 border-b border-[#2d2d34]">提供商</th>
+<th class="px-md py-3 text-label-caps font-label-caps text-zinc-500 border-b border-[#2d2d34]">地域</th>
+<th class="px-md py-3 text-label-caps font-label-caps text-zinc-500 border-b border-[#2d2d34]">大小</th>
+<th class="px-md py-3 text-label-caps font-label-caps text-zinc-500 border-b border-[#2d2d34]">状态</th>
+<th class="px-md py-3 text-label-caps font-label-caps text-zinc-500 border-b border-[#2d2d34] text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#2d2d34]">
+<tr class="hover:bg-[#1a1a1e] transition-colors group">
+<td class="px-md py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-600" data-icon="folder">folder</span>
+<span class="font-code text-zinc-200">prod-assets-v4</span>
+</div>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-orange-500/20 rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-orange-500" data-icon="cloud">cloud</span>
+</div>
+<span class="text-body-sm text-zinc-400">AWS S3</span>
+</div>
+</td>
+<td class="px-md py-4 font-code text-body-sm text-zinc-500 uppercase">us-east-1</td>
+<td class="px-md py-4 font-code text-body-sm text-zinc-300">4.2 TB</td>
+<td class="px-md py-4">
+<span class="px-2 py-0.5 rounded-sm bg-orange-500/10 text-orange-500 text-[10px] font-bold tracking-widest border border-orange-500/20">RUNNING</span>
+</td>
+<td class="px-md py-4 text-right">
+<button class="text-zinc-500 hover:text-orange-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#1a1a1e] transition-colors group">
+<td class="px-md py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-600" data-icon="folder">folder</span>
+<span class="font-code text-zinc-200">global-models-mirror</span>
+</div>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-tertiary-container/20 rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-tertiary-container" data-icon="cloud">cloud</span>
+</div>
+<span class="text-body-sm text-zinc-400">GCP CS</span>
+</div>
+</td>
+<td class="px-md py-4 font-code text-body-sm text-zinc-500 uppercase">asia-east2</td>
+<td class="px-md py-4 font-code text-body-sm text-zinc-300">128.5 GB</td>
+<td class="px-md py-4">
+<span class="px-2 py-0.5 rounded-sm bg-zinc-500/10 text-zinc-500 text-[10px] font-bold tracking-widest border border-zinc-500/20">IDLE</span>
+</td>
+<td class="px-md py-4 text-right">
+<button class="text-zinc-500 hover:text-orange-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#1a1a1e] transition-colors group">
+<td class="px-md py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-600" data-icon="folder">folder</span>
+<span class="font-code text-zinc-200">backup-cold-storage</span>
+</div>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-secondary/20 rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-secondary" data-icon="cloud">cloud</span>
+</div>
+<span class="text-body-sm text-zinc-400">Azure Blob</span>
+</div>
+</td>
+<td class="px-md py-4 font-code text-body-sm text-zinc-500 uppercase">northeurope</td>
+<td class="px-md py-4 font-code text-body-sm text-zinc-300">8.9 PB</td>
+<td class="px-md py-4">
+<span class="px-2 py-0.5 rounded-sm bg-orange-500/10 text-orange-500 text-[10px] font-bold tracking-widest border border-orange-500/20">RUNNING</span>
+</td>
+<td class="px-md py-4 text-right">
+<button class="text-zinc-500 hover:text-orange-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-[#1a1a1e] transition-colors group">
+<td class="px-md py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-600" data-icon="folder">folder</span>
+<span class="font-code text-zinc-200">user-metadata-cache</span>
+</div>
+</td>
+<td class="px-md py-4">
+<div class="flex items-center gap-2">
+<div class="w-4 h-4 bg-orange-500/20 rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px] text-orange-500" data-icon="cloud">cloud</span>
+</div>
+<span class="text-body-sm text-zinc-400">AWS S3</span>
+</div>
+</td>
+<td class="px-md py-4 font-code text-body-sm text-zinc-500 uppercase">eu-central-1</td>
+<td class="px-md py-4 font-code text-body-sm text-zinc-300">12.2 GB</td>
+<td class="px-md py-4">
+<span class="px-2 py-0.5 rounded-sm bg-error/10 text-error text-[10px] font-bold tracking-widest border border-error/20">ERROR</span>
+</td>
+<td class="px-md py-4 text-right">
+<button class="text-zinc-500 hover:text-orange-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- System Log Stream - Footer Component -->
+<footer class="h-48 border-t border-[#2d2d34] bg-[#050506] flex flex-col">
+<div class="px-6 py-2 border-b border-[#2d2d34] bg-[#0a0a0c] flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-label-caps font-label-caps text-zinc-500">系统日志流</span>
+<span class="h-2 w-2 rounded-full bg-orange-500 animate-pulse"></span>
+</div>
+<div class="flex gap-4">
+<span class="text-[10px] font-code text-zinc-600">FILTER: NONE</span>
+<span class="text-[10px] font-code text-zinc-600">AUTO-SCROLL: ON</span>
+</div>
+</div>
+<div class="flex-grow overflow-y-auto p-md font-code text-code text-zinc-400 leading-relaxed selection:bg-orange-500 selection:text-[#0a0a0c]">
+<div class="flex gap-4 mb-1">
+<span class="text-zinc-600">[2023-10-27 14:22:01]</span>
+<span class="text-orange-400">INFO</span>
+<span>初始化存储管理器核心 v2.4.0-stable...</span>
+</div>
+<div class="flex gap-4 mb-1">
+<span class="text-zinc-600">[2023-10-27 14:22:02]</span>
+<span class="text-orange-400">INFO</span>
+<span>正在连接到 AWS S3 (us-east-1)... 成功</span>
+</div>
+<div class="flex gap-4 mb-1">
+<span class="text-zinc-600">[2023-10-27 14:22:03]</span>
+<span class="text-orange-400">INFO</span>
+<span>正在同步 142 个存储桶的元数据...</span>
+</div>
+<div class="flex gap-4 mb-1">
+<span class="text-zinc-600">[2023-10-27 14:22:05]</span>
+<span class="text-error">WARN</span>
+<span>存储桶 'user-metadata-cache' 响应延迟 &gt; 500ms.</span>
+</div>
+<div class="flex gap-4 mb-1">
+<span class="text-zinc-600">[2023-10-27 14:22:06]</span>
+<span class="text-orange-400">INFO</span>
+<span>刷新仪表盘统计数据：总存储 12.4 PB.</span>
+</div>
+<div class="flex gap-4 mb-1">
+<span class="text-zinc-600">[2023-10-27 14:22:08]</span>
+<span class="text-orange-400">INFO</span>
+<span>等待入站传输任务... 监听端口 8080.</span>
+</div>
+</div>
+</footer>
+</div>
+<!-- Floating Action for Quick Access - Hidden on mobile/small contexts -->
+<button class="fixed bottom-lg right-lg w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-transform z-[100] group">
+<span class="material-symbols-outlined text-[#0a0a0c] font-bold" data-icon="terminal">terminal</span>
+<span class="absolute right-14 bg-[#111114] border border-[#2d2d34] px-3 py-1 text-[10px] text-zinc-300 font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">快速终端</span>
+</button>
+</body></html>

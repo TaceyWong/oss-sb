@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#a48c7a",
+                    "primary-fixed": "#ffdcc3",
+                    "on-secondary-container": "#babcbd",
+                    "surface-container": "#1f1f23",
+                    "surface-container-high": "#2a2a2e",
+                    "secondary-container": "#494c4d",
+                    "on-primary-fixed": "#2f1500",
+                    "error": "#ffb4ab",
+                    "secondary": "#c5c7c8",
+                    "on-error": "#690005",
+                    "tertiary": "#85cfff",
+                    "secondary-fixed-dim": "#c5c7c8",
+                    "tertiary-container": "#00b5fc",
+                    "surface-tint": "#ffb77d",
+                    "surface-bright": "#39393d",
+                    "inverse-primary": "#904d00",
+                    "outline-variant": "#564334",
+                    "inverse-surface": "#e4e1e7",
+                    "on-primary-container": "#623200",
+                    "on-surface-variant": "#ddc1ae",
+                    "primary": "#ffb77d",
+                    "on-tertiary": "#00344c",
+                    "background": "#131317",
+                    "tertiary-fixed": "#c7e7ff",
+                    "surface-container-low": "#1b1b1f",
+                    "on-surface": "#e4e1e7",
+                    "on-primary-fixed-variant": "#6e3900",
+                    "surface-dim": "#131317",
+                    "secondary-fixed": "#e1e3e4",
+                    "on-secondary-fixed-variant": "#454748",
+                    "surface-variant": "#353439",
+                    "tertiary-fixed-dim": "#85cfff",
+                    "primary-fixed-dim": "#ffb77d",
+                    "on-tertiary-container": "#004360",
+                    "on-background": "#e4e1e7",
+                    "primary-container": "#ff8c00",
+                    "error-container": "#93000a",
+                    "on-secondary": "#2e3132",
+                    "on-secondary-fixed": "#191c1d",
+                    "surface-container-highest": "#353439",
+                    "surface": "#131317",
+                    "on-primary": "#4d2600",
+                    "inverse-on-surface": "#303034",
+                    "on-tertiary-fixed": "#001e2e",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#004c6c",
+                    "surface-container-lowest": "#0e0e12"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "sm": "8px",
+                    "unit": "4px",
+                    "sidebar-width": "240px",
+                    "md": "16px",
+                    "gutter": "12px",
+                    "xs": "4px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Space Grotesk"],
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "code": ["Space Grotesk"]
+            },
+            "fontSize": {
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "h2": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "code": ["13px", {"lineHeight": "20px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #0a0a0c; color: #e4e1e7; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-hidden h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-60 border-r border-[#2d2d34] bg-[#111114] flex flex-col py-6 z-50">
+<div class="px-6 mb-8">
+<div class="text-orange-500 font-bold uppercase tracking-widest text-xs font-label-caps">存储管理</div>
+<div class="text-zinc-500 text-[11px] mt-1">Local Instance</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center text-zinc-500 px-4 py-3 hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all font-sans text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                仪表盘
+            </a>
+<a class="flex items-center text-zinc-500 px-4 py-3 hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all font-sans text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined mr-3">database</span>
+                存储桶
+            </a>
+<a class="flex items-center bg-[#1a1a1e] text-orange-500 border-l-2 border-orange-500 px-4 py-3 font-sans text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined mr-3">folder_open</span>
+                浏览器
+            </a>
+<a class="flex items-center text-zinc-500 px-4 py-3 hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all font-sans text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined mr-3">swap_vert</span>
+                传输列表
+            </a>
+</nav>
+<div class="mt-auto px-4">
+<a class="flex items-center text-zinc-500 px-4 py-3 hover:text-zinc-200 hover:bg-[#1a1a1e] transition-all font-sans text-[13px] font-medium" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                设置
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 ml-60 flex flex-col relative overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-6 h-14 w-full border-b border-[#2d2d34] bg-[#0a0a0c]">
+<div class="flex items-center gap-4">
+<span class="text-lg font-black text-orange-500 tracking-tighter font-sans">OS Manager</span>
+<div class="h-4 w-[1px] bg-[#2d2d34]"></div>
+<div class="flex items-center text-zinc-400 text-sm">
+<span class="material-symbols-outlined text-[18px] mr-2">database</span>
+<span>production-assets-01</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-[18px]">search</span>
+<input class="bg-[#0a0a0c] border border-[#2d2d34] rounded px-9 py-1.5 text-sm w-64 focus:outline-none focus:border-orange-500 font-code transition-colors" placeholder="搜索文件..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-zinc-400 hover:text-orange-400 transition-colors">account_circle</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 flex overflow-hidden bg-background">
+<!-- File List Panel -->
+<section class="flex-1 flex flex-col min-w-0">
+<!-- Breadcrumbs & Actions -->
+<div class="px-6 py-4 flex justify-between items-center border-b border-[#2d2d34]/50">
+<nav class="flex items-center text-sm gap-2 text-zinc-500">
+<span class="material-symbols-outlined text-[18px] hover:text-orange-500 cursor-pointer">home</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="hover:text-orange-500 cursor-pointer">models</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-on-surface font-medium">llama-3-v2</span>
+</nav>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 bg-[#ff8c00] text-[#0a0a0c] px-3 py-1.5 rounded font-medium text-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+<span>上传</span>
+</button>
+<button class="flex items-center gap-2 border border-[#2d2d34] text-on-surface px-3 py-1.5 rounded font-medium text-sm hover:bg-[#111114] transition-colors">
+<span class="material-symbols-outlined text-[18px]">create_new_folder</span>
+<span>新建文件夹</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="flex-1 overflow-y-auto scrollbar-hide px-6">
+<table class="w-full text-left border-separate border-spacing-0">
+<thead class="sticky top-0 bg-background z-10">
+<tr class="text-zinc-500 font-label-caps text-[11px] border-b border-[#2d2d34]">
+<th class="py-4 font-bold border-b border-[#2d2d34] w-12 text-center">
+<input class="rounded-sm bg-transparent border-[#2d2d34] text-orange-500 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</th>
+<th class="py-4 font-bold border-b border-[#2d2d34]">名称</th>
+<th class="py-4 font-bold border-b border-[#2d2d34] w-32">大小</th>
+<th class="py-4 font-bold border-b border-[#2d2d34] w-48">最后修改时间</th>
+<th class="py-4 font-bold border-b border-[#2d2d34] w-12"></th>
+</tr>
+</thead>
+<tbody class="text-sm font-body-sm">
+<!-- Row: Folder -->
+<tr class="group hover:bg-[#111114] transition-colors cursor-pointer border-b border-[#2d2d34]/30">
+<td class="py-3 text-center border-b border-[#2d2d34]/30">
+<input class="rounded-sm bg-transparent border-[#2d2d34] text-orange-500 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="py-3 border-b border-[#2d2d34]/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-orange-500/80" data-weight="fill">folder</span>
+<span class="text-on-surface group-hover:text-orange-500 transition-colors">checkpoints</span>
+</div>
+</td>
+<td class="py-3 text-zinc-500 border-b border-[#2d2d34]/30">--</td>
+<td class="py-3 text-zinc-500 border-b border-[#2d2d34]/30 font-code text-xs">2023-11-20 14:32</td>
+<td class="py-3 text-right border-b border-[#2d2d34]/30 px-2">
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-zinc-300">more_vert</span>
+</td>
+</tr>
+<!-- Row: File Active -->
+<tr class="group bg-[#1a1a1e] border-l-2 border-l-orange-500 transition-colors cursor-pointer border-b border-[#2d2d34]/30">
+<td class="py-3 text-center border-b border-[#2d2d34]/30">
+<input checked="" class="rounded-sm bg-transparent border-orange-500 text-orange-500 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="py-3 border-b border-[#2d2d34]/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-400">description</span>
+<span class="text-orange-500 font-medium">model-weights-final.safetensors</span>
+</div>
+</td>
+<td class="py-3 text-zinc-400 border-b border-[#2d2d34]/30">14.2 GB</td>
+<td class="py-3 text-zinc-400 border-b border-[#2d2d34]/30 font-code text-xs">2023-11-22 09:15</td>
+<td class="py-3 text-right border-b border-[#2d2d34]/30 px-2">
+<span class="material-symbols-outlined text-orange-500">more_vert</span>
+</td>
+</tr>
+<!-- Row: File -->
+<tr class="group hover:bg-[#111114] transition-colors cursor-pointer border-b border-[#2d2d34]/30">
+<td class="py-3 text-center border-b border-[#2d2d34]/30">
+<input class="rounded-sm bg-transparent border-[#2d2d34] text-orange-500 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="py-3 border-b border-[#2d2d34]/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-500">image</span>
+<span class="text-on-surface group-hover:text-orange-500 transition-colors">preview-visualization.png</span>
+</div>
+</td>
+<td class="py-3 text-zinc-500 border-b border-[#2d2d34]/30">2.4 MB</td>
+<td class="py-3 text-zinc-500 border-b border-[#2d2d34]/30 font-code text-xs">2023-11-21 18:44</td>
+<td class="py-3 text-right border-b border-[#2d2d34]/30 px-2">
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-zinc-300">more_vert</span>
+</td>
+</tr>
+<!-- Row: File -->
+<tr class="group hover:bg-[#111114] transition-colors cursor-pointer border-b border-[#2d2d34]/30">
+<td class="py-3 text-center border-b border-[#2d2d34]/30">
+<input class="rounded-sm bg-transparent border-[#2d2d34] text-orange-500 focus:ring-0 focus:ring-offset-0" type="checkbox"/>
+</td>
+<td class="py-3 border-b border-[#2d2d34]/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-zinc-500">article</span>
+<span class="text-on-surface group-hover:text-orange-500 transition-colors">README.md</span>
+</div>
+</td>
+<td class="py-3 text-zinc-500 border-b border-[#2d2d34]/30">12 KB</td>
+<td class="py-3 text-zinc-500 border-b border-[#2d2d34]/30 font-code text-xs">2023-11-19 10:02</td>
+<td class="py-3 text-right border-b border-[#2d2d34]/30 px-2">
+<span class="material-symbols-outlined text-zinc-600 group-hover:text-zinc-300">more_vert</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Active Upload Progress -->
+<div class="px-6 py-4 bg-[#111114] border-t border-[#2d2d34] flex items-center gap-6">
+<div class="flex-1 max-w-md">
+<div class="flex justify-between items-center mb-1.5">
+<span class="text-xs font-medium text-zinc-300 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-orange-500">sync</span>
+                                正在上传: config_backup.tar.gz
+                            </span>
+<span class="text-xs font-code text-orange-500">68%</span>
+</div>
+<div class="w-full h-1 bg-[#1a1a1e] overflow-hidden">
+<div class="h-full bg-orange-500" style="width: 68%"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs text-zinc-500 border-l border-[#2d2d34] pl-6">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-zinc-600 font-label-caps">速度</span>
+<span class="font-code text-zinc-300">12.5 MB/s</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-zinc-600 font-label-caps">剩余时间</span>
+<span class="font-code text-zinc-300">00:14</span>
+</div>
+<button class="material-symbols-outlined text-zinc-500 hover:text-error transition-colors">cancel</button>
+</div>
+</div>
+</section>
+<!-- Detail Panel -->
+<aside class="w-80 border-l border-[#2d2d34] bg-[#111114] flex flex-col p-6 overflow-y-auto scrollbar-hide">
+<h3 class="text-sm font-bold uppercase tracking-widest text-orange-500 font-label-caps mb-6">对象详情</h3>
+<div class="w-full aspect-video bg-[#0a0a0c] border border-[#2d2d34] mb-6 flex items-center justify-center relative group overflow-hidden">
+<img class="w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-500" data-alt="Technical data visualization with glowing orange nodes and connections on a dark professional interface background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDNX7lQuYHOCTL7s_Z4KLcLvpfHlCEBr_mxwR8LOxOpS5tTUcsp9NA_0R-dXxdncw5-d9S28Xeov9cZCUFEJOgKArLkh-vC-LS_yHE6EumiB46LIOOC6dTYtPNlq-lbji6J0MxxhUSB1Cl6-LO_BZHSGBO-5nlD_z_CXc094OfXUgOQqUTkrf6KFkrmTfzj69sv8djA0mQdQELf0I4YQDZ3xzw--XCbdF8-m33plkp9HHOul2EM2N5QCjZgfqV0UUATJ1e3eKCPp0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#111114] to-transparent"></div>
+<span class="material-symbols-outlined text-4xl text-zinc-700 absolute">description</span>
+</div>
+<div class="space-y-6">
+<div>
+<label class="text-[10px] uppercase font-bold text-zinc-600 font-label-caps block mb-1">文件名</label>
+<p class="text-on-surface font-medium break-all">model-weights-final.safetensors</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[10px] uppercase font-bold text-zinc-600 font-label-caps block mb-1">类型</label>
+<span class="inline-block bg-orange-500/10 text-orange-500 text-[11px] font-bold px-2 py-0.5 rounded font-label-caps">SAFETENSORS</span>
+</div>
+<div>
+<label class="text-[10px] uppercase font-bold text-zinc-600 font-label-caps block mb-1">存储类型</label>
+<span class="inline-block bg-zinc-500/10 text-zinc-400 text-[11px] font-bold px-2 py-0.5 rounded font-label-caps">STANDARD</span>
+</div>
+</div>
+<div>
+<label class="text-[10px] uppercase font-bold text-zinc-600 font-label-caps block mb-1">唯一 ID (UUID)</label>
+<p class="text-xs font-code text-zinc-400 select-all">obj_772a-99bc-11ef-a481-00155d</p>
+</div>
+<div class="pt-6 border-t border-[#2d2d34] space-y-3">
+<button class="w-full flex items-center justify-center gap-2 border border-[#2d2d34] text-on-surface py-2 rounded text-sm hover:bg-[#1a1a1e] transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            下载文件
+                        </button>
+<button class="w-full flex items-center justify-center gap-2 border border-[#2d2d34] text-on-surface py-2 rounded text-sm hover:bg-[#1a1a1e] transition-colors">
+<span class="material-symbols-outlined text-[18px]">link</span>
+                            分享链接
+                        </button>
+<button class="w-full flex items-center justify-center gap-2 border border-error/30 text-error/80 py-2 rounded text-sm hover:bg-error/5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                            删除对象
+                        </button>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-[#2d2d34]">
+<div class="flex items-center gap-2 text-zinc-500 mb-4">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span class="text-[11px] font-medium">元数据已自动索引</span>
+</div>
+<div class="bg-[#0a0a0c] p-3 rounded border border-[#2d2d34]">
+<pre class="text-[10px] font-code text-orange-400/70 overflow-x-auto">{
+  "hash": "sha256:7f3b...",
+  "version": "v1.4.0",
+  "engine": "ollama-core"
+}</pre>
+</div>
+</div>
+</aside>
+</main>
+</div>
+</body></html>
