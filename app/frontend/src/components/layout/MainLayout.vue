@@ -32,19 +32,19 @@ const isActive = (path: string) => route.path === path
           v-for="item in navItems"
           :key="item.path"
           @click="navigate(item.path)"
-          class="w-full flex items-center px-4 py-3 transition-all font-sans text-[13px] font-medium group"
-          :class="isActive(item.path) ? 'bg-[#1a1a1e] text-orange-500 border-l-2 border-orange-500' : 'text-zinc-500 hover:text-zinc-200 hover:bg-[#1a1a1e]'"
+          class="w-full flex items-center px-4 py-3 border-l-2 border-transparent transition-colors text-[13px] font-medium group sidebar-nav-text"
+          :class="isActive(item.path) ? 'bg-[#1a1a1e] text-orange-500 border-orange-500' : 'text-zinc-500 hover:text-zinc-200 hover:bg-[#1a1a1e]'"
         >
           <span class="material-symbols-outlined mr-3">{{ item.icon }}</span>
-          <span class="whitespace-nowrap">{{ item.name }}</span>
+          <span class="whitespace-nowrap tracking-normal">{{ item.name }}</span>
         </button>
       </nav>
 
       <div class="mt-auto px-4">
         <button
           @click="navigate('/settings')"
-          class="w-full flex items-center px-4 py-3 transition-all font-sans text-[13px] font-medium"
-          :class="isActive('/settings') ? 'bg-[#1a1a1e] text-orange-500 border-l-2 border-orange-500' : 'text-zinc-500 hover:text-zinc-200 hover:bg-[#1a1a1e]'"
+          class="w-full flex items-center px-4 py-3 border-l-2 border-transparent transition-colors text-[13px] font-medium sidebar-nav-text"
+          :class="isActive('/settings') ? 'bg-[#1a1a1e] text-orange-500 border-orange-500' : 'text-zinc-500 hover:text-zinc-200 hover:bg-[#1a1a1e]'"
         >
           <span class="material-symbols-outlined mr-3">settings</span>
           <span class="whitespace-nowrap">设置</span>
@@ -84,3 +84,11 @@ const isActive = (path: string) => route.path === path
     </div>
   </div>
 </template>
+
+<style scoped>
+.sidebar-nav-text {
+  font-family: "Inter", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+</style>

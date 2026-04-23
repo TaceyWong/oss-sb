@@ -12,7 +12,7 @@ const transfers = [
       <!-- Stats Cards -->
       <div class="grid grid-cols-4 gap-gutter">
         <div v-for="s in [ {t:'正在上传', v:'08', i:'upload', c:'text-primary'}, {t:'正在下载', v:'12', i:'download', c:'text-blue-400'}, {t:'已完成', v:'1,248', i:'check_circle', c:'text-emerald-500'}, {t:'失败', v:'03', i:'error', c:'text-error'} ]" :key="s.t" 
-             class="bg-card border border-border p-md flex flex-col justify-between group hover:border-zinc-500 transition-colors">
+             class="bg-[#111114] border border-[#2d2d34] p-md flex flex-col justify-between group hover:border-zinc-500 transition-colors">
           <span class="text-[11px] font-bold uppercase tracking-widest text-zinc-500 font-label-caps">{{ s.t }}</span>
           <div class="flex items-end justify-between mt-2">
             <span class="text-3xl font-bold text-on-surface" :class="s.c">{{ s.v }}</span>
@@ -22,8 +22,8 @@ const transfers = [
       </div>
 
       <!-- Active Table -->
-      <section class="bg-card border border-border">
-        <div class="px-md py-sm border-b border-border flex justify-between items-center bg-surface">
+      <section class="bg-[#111114] border border-[#2d2d34]">
+        <div class="px-md py-sm border-b border-[#2d2d34] flex justify-between items-center bg-[#131317]">
           <h2 class="text-[11px] font-bold uppercase tracking-widest text-zinc-500 font-label-caps">正在运行的传输</h2>
           <div class="flex gap-2">
             <button class="text-[10px] font-bold border border-[#2d2d34] px-2 py-0.5 hover:bg-[#1a1a1e] transition-colors uppercase">全部暂停</button>
@@ -33,7 +33,7 @@ const transfers = [
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="text-[11px] font-bold text-zinc-500 border-b border-border uppercase tracking-widest bg-background/50">
+              <tr class="text-[11px] font-bold text-zinc-500 border-b border-[#2d2d34] uppercase tracking-widest bg-background/50">
                 <th class="px-md py-3 font-medium">名称</th>
                 <th class="px-md py-3 font-medium w-32">方向</th>
                 <th class="px-md py-3 font-medium">进度</th>
@@ -41,7 +41,7 @@ const transfers = [
                 <th class="px-md py-3 font-medium w-40 text-right">操作</th>
               </tr>
             </thead>
-            <tbody class="text-sm font-code divide-y divide-border">
+            <tbody class="text-sm font-code divide-y divide-[#2d2d34]">
               <tr v-for="t in transfers" :key="t.name" class="hover:bg-background transition-colors">
                 <td class="px-md py-4">
                   <div class="flex items-center">
@@ -57,7 +57,7 @@ const transfers = [
                 </td>
                 <td class="px-md py-4">
                   <div class="flex items-center space-x-3" :class="t.error ? 'opacity-50' : ''">
-                    <div class="flex-1 h-1 bg-container relative rounded-full overflow-hidden">
+                    <div class="flex-1 h-1 bg-[#1a1a1e] relative rounded-full overflow-hidden">
                       <div class="absolute inset-y-0 left-0" :class="t.progressClass" :style="{ width: t.progress + '%' }"></div>
                     </div>
                     <span class="text-[11px] font-bold w-8 text-right text-on-surface">{{ t.progress }}%</span>
